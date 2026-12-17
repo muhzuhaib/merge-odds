@@ -12,26 +12,26 @@ open to newcomers and which slow down.
 <!-- latest:start -->
 | Project | Verdict | Outside PRs | Merged | Merge rate | Median time to merge |
 |---|---|---:|---:|---:|---:|
-| [home-assistant/core](https://github.com/home-assistant/core) | LIKELY | 1614 | 1146 | 94% | 3 h |
-| [infiniflow/ragflow](https://github.com/infiniflow/ragflow) | LIKELY | 1362 | 889 | 86% | 8 h |
-| [python/cpython](https://github.com/python/cpython) | LIKELY | 1531 | 887 | 82% | 1 h |
-| [PrefectHQ/prefect](https://github.com/PrefectHQ/prefect) | MIXED | 372 | 199 | 70% | 48 h |
-| [astral-sh/ruff](https://github.com/astral-sh/ruff) | MIXED | 664 | 362 | 68% | 13 h |
-| [vllm-project/vllm](https://github.com/vllm-project/vllm) | MIXED | 1753 | 248 | 67% | 23 h |
-| [BerriAI/litellm](https://github.com/BerriAI/litellm) | MIXED | 1528 | 460 | 63% | 3 h |
-| [pandas-dev/pandas](https://github.com/pandas-dev/pandas) | MIXED | 672 | 261 | 59% | 23 h |
-| [numpy/numpy](https://github.com/numpy/numpy) | MIXED | 391 | 162 | 56% | 34 h |
-| [encode/httpx](https://github.com/encode/httpx) | MIXED | 84 | 5 | 50% | 1 h |
-| [huggingface/transformers](https://github.com/huggingface/transformers) | MIXED | 1079 | 373 | 48% | 2 days |
-| [pydantic/pydantic](https://github.com/pydantic/pydantic) | UNLIKELY | 351 | 105 | 35% | 13 h |
-| [django/django](https://github.com/django/django) | UNLIKELY | 416 | 96 | 34% | 4 days |
-| [scikit-learn/scikit-learn](https://github.com/scikit-learn/scikit-learn) | UNLIKELY | 371 | 79 | 33% | 2 days |
-| [pytest-dev/pytest](https://github.com/pytest-dev/pytest) | UNLIKELY | 368 | 34 | 16% | 5 days |
-| [fastapi/fastapi](https://github.com/fastapi/fastapi) | UNLIKELY | 123 | 0 | 0% | n/a |
+| [home-assistant/core](https://github.com/home-assistant/core) | LIKELY | 1596 | 1096 | 94% | 4 h |
+| [infiniflow/ragflow](https://github.com/infiniflow/ragflow) | LIKELY | 1399 | 889 | 86% | 8 h |
+| [python/cpython](https://github.com/python/cpython) | LIKELY | 1546 | 913 | 82% | 1 h |
+| [vllm-project/vllm](https://github.com/vllm-project/vllm) | LIKELY | 1722 | 253 | 72% | 26 h |
+| [PrefectHQ/prefect](https://github.com/PrefectHQ/prefect) | MIXED | 379 | 198 | 70% | 48 h |
+| [astral-sh/ruff](https://github.com/astral-sh/ruff) | MIXED | 656 | 361 | 67% | 13 h |
+| [BerriAI/litellm](https://github.com/BerriAI/litellm) | MIXED | 1497 | 437 | 64% | 3 h |
+| [pandas-dev/pandas](https://github.com/pandas-dev/pandas) | MIXED | 678 | 267 | 60% | 24 h |
+| [numpy/numpy](https://github.com/numpy/numpy) | MIXED | 392 | 163 | 56% | 32 h |
+| [encode/httpx](https://github.com/encode/httpx) | MIXED | 91 | 5 | 50% | 1 h |
+| [huggingface/transformers](https://github.com/huggingface/transformers) | MIXED | 1089 | 386 | 48% | 2 days |
+| [pydantic/pydantic](https://github.com/pydantic/pydantic) | UNLIKELY | 352 | 104 | 35% | 15 h |
+| [django/django](https://github.com/django/django) | UNLIKELY | 424 | 94 | 34% | 3 days |
+| [scikit-learn/scikit-learn](https://github.com/scikit-learn/scikit-learn) | UNLIKELY | 368 | 77 | 33% | 2 days |
+| [pytest-dev/pytest](https://github.com/pytest-dev/pytest) | UNLIKELY | 367 | 36 | 17% | 4 days |
+| [fastapi/fastapi](https://github.com/fastapi/fastapi) | UNLIKELY | 121 | 0 | 0% | n/a |
 | [pallets/flask](https://github.com/pallets/flask) | NO DATA | 0 | 0 | n/a | n/a |
 | [psf/requests](https://github.com/psf/requests) | NO DATA | 0 | 0 | n/a | n/a |
 
-Snapshot of 2026-12-16, pull requests from the last 90 days.
+Snapshot of 2026-12-17, pull requests from the last 90 days.
 <!-- latest:end -->
 
 **Outside PRs** are pull requests from authors who are not members, owners or collaborators.
