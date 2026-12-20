@@ -42,7 +42,16 @@ def test_missing_markers_stop_the_run():
 
 def test_a_second_run_on_the_same_day_changes_nothing(tmp_path, monkeypatch):
     monkeypatch.setattr(s, "DATA", tmp_path)
-    today = s.dt.datetime.now(s.dt.timezone.utc).date().isoformat()
+    monkeypatch.setattr(s, "utc_today", lambda: s.dt.date(2026, 12, 14))
+    today = "2026-12-14"
     (tmp_path / f"{today}.json").write_text("{}")
     monkeypatch.setattr(s, "measure", lambda repos: pytest.fail("must not measure again"))
     assert s.main() == 0
+
+
+def test_a_run_delayed_into_the_weekend_changes_nothing(tmp_path, monkeypatch):
+    monkeypatch.setattr(s, "DATA", tmp_path)
+    monkeypatch.setattr(s, "utc_today", lambda: s.dt.date(2026, 12, 12))
+    monkeypatch.setattr(s, "measure", lambda repos: pytest.fail("must not measure on a Saturday"))
+    assert s.main() == 0
+    assert list(tmp_path.iterdir()) == []

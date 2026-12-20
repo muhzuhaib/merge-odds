@@ -2,9 +2,9 @@
 
 How do popular Python projects treat pull requests from people outside their team?
 
-Every weekday a scheduled job runs [willitmerge](https://github.com/muhzuhaib/willitmerge) over the
+Every weekday, with no end date, a scheduled job runs [willitmerge](https://github.com/muhzuhaib/willitmerge) over the
 projects in [`repos.txt`](repos.txt), looking at the pull requests of the last 90 days, and keeps the
-result in [`data/`](data/), one file per day. Read over time, the files show which projects stay
+result in [`snapshots/`](snapshots/), one file per day. Read over time, the files show which projects stay
 open to newcomers and which slow down.
 
 ## Latest snapshot

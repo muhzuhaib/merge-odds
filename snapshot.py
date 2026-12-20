@@ -1,7 +1,8 @@
-"""Take today's snapshot: run willitmerge over repos.txt, save data/<date>.json, refresh README.md.
+"""Take today's snapshot: run willitmerge over repos.txt, save snapshots/<date>.json, refresh README.md.
 
 Run once a weekday by .github/workflows/snapshot.yml. A second run on the same UTC day finds the
-file already there and changes nothing, so the workflow can be scheduled twice for safety.
+file already there and changes nothing, so the workflow can be scheduled several times for safety.
+A run that the scheduler delays into the weekend changes nothing either.
 """
 
 from __future__ import annotations
@@ -13,7 +14,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-DATA = ROOT / "data"
+DATA = ROOT / "snapshots"
 README = ROOT / "README.md"
 REPOS = ROOT / "repos.txt"
 DAYS = 90
@@ -80,8 +81,16 @@ def measure(repos: list[str]) -> dict:
         raise SystemExit(f"willitmerge gave no JSON (exit {proc.returncode}): {proc.stderr.strip()[:500]}")
 
 
+def utc_today() -> dt.date:
+    return dt.datetime.now(dt.timezone.utc).date()
+
+
 def main() -> int:
-    today = dt.datetime.now(dt.timezone.utc).date().isoformat()
+    day = utc_today()
+    if day.weekday() >= 5:
+        print("snapshots are taken on weekdays; nothing to do")
+        return 0
+    today = day.isoformat()
     out = DATA / f"{today}.json"
     if out.exists():
         print(f"{out.name} already exists; nothing to do")

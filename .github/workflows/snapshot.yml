@@ -2,8 +2,13 @@ name: snapshot
 
 on:
   schedule:
+    # GitHub starts scheduled runs late when it is busy, sometimes by many hours.
+    # With two start times both could slip past midnight and lose the day.
+    - cron: "41 0 * * 1-5"
     - cron: "23 6 * * 1-5"
     - cron: "41 9 * * 1-5"
+    - cron: "7 13 * * 1-5"
+    - cron: "34 17 * * 1-5"
   workflow_dispatch:
 
 permissions:
@@ -18,7 +23,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
+      # The branch rather than the triggering commit: a run that waited behind
+      # another has to see the snapshot that one pushed.
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
@@ -31,10 +40,15 @@ jobs:
         run: |
           git config user.name "Muhammad Zuhaib Zahid"
           git config user.email "288755265+muhzuhaib@users.noreply.github.com"
-          git add data README.md
+          git add snapshots README.md
           if git diff --cached --quiet; then
             echo "nothing new today"
             exit 0
           fi
-          git commit -m "Snapshot for $(date -u +%Y-%m-%d)"
+          today=$(date -u +%Y-%m-%d)
+          if [ ! -f "snapshots/$today.json" ]; then
+            echo "midnight passed while this was measuring; the next run takes the new day's snapshot"
+            exit 0
+          fi
+          git commit -m "Snapshot for $today"
           git push
